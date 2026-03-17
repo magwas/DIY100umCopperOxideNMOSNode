@@ -1,10 +1,10 @@
 all: process.pdf fixture.pdf
 
 process.pdf:
-	pandoc process.md -o process.pdf --pdf-engine=xelatex
+	pandoc README.md -o process.pdf --pdf-engine=xelatex   -V mainfont="DejaVu Sans"
 
 fixture.pdf:
-	pandoc fixture.md -o fixture.pdf --pdf-engine=xelatex
+	pandoc fixture.md -o fixture.pdf --pdf-engine=xelatex   -V mainfont="DejaVu Sans"
 
 clean:
-	rm process.pdf fixture.md
+	rm process.pdf fixture.pdf
