@@ -1,7 +1,7 @@
 # Complete DIY pMOS Integrated Circuit Fabrication Process
-## Using Snapmaker 2.0 and Ascorbic Acid Electroless Copper
+## Using 3D Printer with Laser Head and Heated Bed, Ascorbic Acid Electroless Copper
 
-This document outlines a complete, step-by-step process for fabricating a pMOS integrated circuit (FET) on a glass substrate using a Snapmaker 2.0 laser and DIY-friendly chemical methods. The process is designed so that the substrate remains fixed on the Snapmaker bed throughout all phases, ensuring precise alignment for multi-layer structures.
+This document outlines a complete, step-by-step process for fabricating a pMOS integrated circuit on a glass substrate using a 3D printer equipped with a laser head and heated bed, along with DIY-friendly chemical methods. The process is designed so that the substrate remains fixed on the bed throughout all phases, with all coordinates pre-programmed in G-code files for precise alignment.
 
 ---
 
@@ -9,7 +9,7 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 1. [Materials & Equipment](#materials--equipment)
 2. [Safety Notes](#safety-notes)
 3. [Phase 0: Setup & Calibration](#phase-0-setup--calibration)
-4. [Phase 1: Bottom FET (Source, Drain, Channel, Gate)](#phase-1-bottom-fet-source-drain-channel-gate)
+4. [Phase 1: Bottom Layer FETs (Source, Drain, Channel, Gate)](#phase-1-bottom-layer-fets-source-drain-channel-gate)
 5. [Phase 2: Multi-Layer Buildup (Insulator, Vias, Top Copper)](#phase-2-multi-layer-buildup-insulator-vias-top-copper)
 6. [Phase 3: Testing](#phase-3-testing)
 7. [Appendix A: Solution Recipes](#appendix-a-solution-recipes)
@@ -44,8 +44,7 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 - Spacers (tape, foil, or precision shims, 100–500 µm)
 
 ### Equipment
-- Snapmaker 2.0 with 10W laser module
-- Heated bed (optional but helpful)
+- 3D printer with laser head (e.g., 10W or higher) and heated bed
 - USB microscope with adjustable arm
 - Multimeter
 - DC power supply (0–5V, 0–1A)
@@ -67,7 +66,6 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 - **Styrene monomer:** Flammable, strong odor – use in fume hood or with ventilation.
 - **Copper salts:** Moderately toxic – avoid ingestion; wash hands after handling.
 - **Ascorbic acid/EDTA:** Generally safe but may irritate skin; rinse with water.
-- **Hydrazine/chlorosulfonic acid (if used):** Extremely hazardous – follow all safety protocols; consider alternative methods.
 - Dispose of chemical waste according to local regulations.
 
 ---
@@ -77,15 +75,16 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 | Step | Action | Details |
 |------|--------|---------|
 | 0.1 | Clean glass plate | Scrub with soap, rinse, wipe with IPA, air dry. |
-| 0.2 | Mount plate | Secure with clamps on Snapmaker bed; ensure no movement. |
+| 0.2 | Mount plate | Secure with clamps on heated bed; ensure no movement. |
 | 0.3 | Install containment dam | 3D-printed or silicone dam around plate, sealed with vacuum grease if needed. Height >1 mm but lower than laser head clearance. |
-| 0.4 | Set work origin | Set X0, Y0 at a corner of the plate; record for all future patterns. |
-| 0.5 | Focus laser | Use Snapmaker focus tool to focus on glass surface. |
+| 0.4 | Set work origin | Set X0, Y0 at a corner of the plate; all G-code files reference this origin. |
+| 0.5 | Focus laser | Use focus tool to focus on glass surface. |
 | 0.6 | Prepare stock solutions | See Appendix A for recipes. |
+| 0.7 | Load G-code files | Prepare G-code files for each laser step (wires, bridge, vias, LIFT, etc.) with all coordinates pre-programmed. |
 
 ---
 
-## Phase 1: Bottom FET (Source, Drain, Channel, Gate)
+## Phase 1: Bottom Layer FETs (Source, Drain, Channel, Gate)
 
 ### 1.1 Deposit Copper Salt Layer (Sacrificial)
 
@@ -100,9 +99,9 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1.2.1 | Material test grid | Laser small squares with varying power (30–80%) and speed (200–800 mm/min). |
-| 1.2.2 | Select parameters | Choose settings that give metallic appearance and low resistance (probe with multimeter). |
-| 1.2.3 | Laser wires | Run design with L=100 µm, W=200 µm for source and drain. **Include a thin sacrificial connection between source and drain** (e.g., a 50 µm wide line) to ensure electrical continuity for electroplating. **Record coordinates of pads.** |
+| 1.2.1 | Material test grid | Run test G-code with varying power (30–80%) and speed (200–800 mm/min) on a corner. |
+| 1.2.2 | Select parameters | Choose settings that give metallic appearance and low resistance. Update main G-code accordingly. |
+| 1.2.3 | Laser wires | Run G-code for source/drain pattern. **Include a thin sacrificial connection network** connecting all copper features that will later be electroplated. This ensures electrical continuity for uniform plating. **All coordinates are pre-programmed.** |
 | 1.2.4 | Cool down | Wait 30 s. |
 
 ### 1.3 Wash Away Unsintered Salt
@@ -114,26 +113,25 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 | 1.3.3 | Wick away | Use syringe or absorbent wick to remove liquid. |
 | 1.3.4 | Rinse | Fresh water 2–3×, wick each time. |
 | 1.3.5 | Dry | Air dry or gentle warm air. |
-| 1.3.6 | Inspect & verify | Wires visible; multimeter shows continuity between source and drain (due to sacrificial bridge). |
+| 1.3.6 | Inspect & verify | Wires visible; multimeter shows continuity across the entire sacrificial network. |
 
 ### 1.4 Electroplate to Thicken Wires
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1.4.1 | Prepare electroplating bath | Copper sulfate + sulfuric acid (recipe A4). |
-| 1.4.2 | Connect electrical contacts | Use alligator clips to contact the seed layer (via the sacrificial bridge). Connect plate as cathode, copper anode. |
+| 1.4.1 | Prepare electroplating bath | Copper sulfate + sulfuric acid (recipe A3). |
+| 1.4.2 | Connect electrical contacts | Use alligator clips to contact the seed layer at multiple points. Connect plate as cathode, copper anode. |
 | 1.4.3 | Plate | Apply current 0.3–0.5 A for 10–30 min to achieve several µm thickness. |
 | 1.4.4 | Rinse and dry | Remove from bath, rinse with water, dry gently. |
 
-### 1.5 Laser Ablate Sacrificial Bridge (Separate Source/Drain)
+### 1.5 Laser Ablate Sacrificial Connections (Isolate Devices)
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1.5.1 | Locate sacrificial bridge | Use USB microscope and coordinates. |
-| 1.5.2 | Laser cut | Use moderate power (e.g., 50–70%) to ablate the thin bridge, fully separating source and drain electrically. |
-| 1.5.3 | Verify isolation | Multimeter between source and drain should show open circuit (high resistance). |
+| 1.5.1 | Run isolation G-code | Run pre-programmed G-code that cuts through all sacrificial connections, electrically isolating each FET and component. |
+| 1.5.2 | Verify isolation | Multimeter between source and drain of each FET should show open circuit (high resistance). |
 
-### 1.6 Deposit Nanoparticle Ink for Channel Bridge
+### 1.6 Deposit Nanoparticle Ink for Channel Bridges
 
 | Step | Action | Details |
 |------|--------|---------|
@@ -141,15 +139,15 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 | 1.6.2 | Prepare Cu nanoparticles | Ascorbic acid reduction of copper sulfate (recipe A2). |
 | 1.6.3 | Apply ink | Flood entire plate inside dam, spread evenly. |
 | 1.6.4 | Partial dry | Air dry 20–30 min until tacky. |
-| 1.6.5 | Verify coverage | USB microscope – film covers gap and wires. |
+| 1.6.5 | Verify coverage | USB microscope – film covers all gaps and wires. |
 
-### 1.7 Laser Bridge & Oxidize Channel
+### 1.7 Laser Bridge & Oxidize Channels
 
 | Step | Action | Details |
 |------|--------|---------|
-| 1.7.1 | Material test grid | On a corner of the nanoparticle film, test power/speed for sintering + oxidation. |
-| 1.7.2 | Select parameters | Look for dark brown/black colour, slight conductivity. |
-| 1.7.3 | Laser channel | Scan a 200 µm wide line between source and drain. |
+| 1.7.1 | Material test grid | On a corner, test power/speed for sintering + oxidation. |
+| 1.7.2 | Select parameters | Look for dark brown/black colour, slight conductivity. Update G-code. |
+| 1.7.3 | Laser channels | Run G-code that scans all channel regions (typically 200 µm wide lines between source and drain of each FET). |
 | 1.7.4 | Cool down | 30 s. |
 
 ### 1.8 Wash Unsintered Nanoparticles
@@ -161,7 +159,7 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 | 1.8.3 | Wick away | Remove liquid. |
 | 1.8.4 | Rinse thoroughly | Multiple water rinses. |
 | 1.8.5 | Dry | Air dry. |
-| 1.8.6 | Inspect | Channel should be dark; wires shiny. |
+| 1.8.6 | Inspect | Channels should be dark; wires shiny. |
 
 ### 1.9 Gate Insulator – Flood Polystyrene
 
@@ -170,19 +168,19 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 | 1.9.1 | Prepare styrene solution | 2% styrene in ethanol (or toluene). |
 | 1.9.2 | Flood entire plate | Apply enough to cover all features; spin or tilt for uniformity. |
 | 1.9.3 | Polymerize | Heat bed 60–70°C for 30–60 min. Polystyrene grows on all copper oxide surfaces. |
-| 1.9.4 | Inspect | Should see interference colours; target ~200 nm on channel (light blue). |
+| 1.9.4 | Inspect | Should see interference colours; target ~200 nm on channels (light blue). |
 
-### 1.10 Gate Electrode – LIFT
+### 1.10 Gate Electrodes – LIFT
 
 | Step | Action | Details |
 |------|--------|---------|
 | 1.10.1 | Prepare donor slide | Coat donor glass with thin copper (~50–100 nm) using ascorbic acid electroless copper (Appendix B). |
-| 1.10.2 | Position donor | Place donor copper‑side DOWN on spacers (100–200 µm thick) over gate area. |
+| 1.10.2 | Position donor | Place donor copper‑side DOWN on spacers (100–200 µm thick) over gate areas. |
 | 1.10.3 | Install vacuum dome | Place glass dome over dam, seal with vacuum grease. Connect to vacuum pump. |
 | 1.10.4 | Evacuate | Pump down to <1 mbar (rotary vane pump recommended). |
-| 1.10.5 | Laser transfer | Use power/speed from LIFT test (e.g., 60–80%, 200–400 mm/min) to scan gate pattern. |
+| 1.10.5 | Laser transfer | Run LIFT G-code that scans all gate patterns. |
 | 1.10.6 | Vent & remove | Slowly vent, remove dome and donor. |
-| 1.10.7 | Inspect gate | USB microscope – gate should be visible; multimeter shows conductivity. |
+| 1.10.7 | Inspect gates | USB microscope – gates should be visible; multimeter shows conductivity. |
 
 *Note: Pads are still covered with polymer; they will be opened later as vias.*
 
@@ -198,13 +196,13 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 | 2.1.2 | Flood styrene (higher conc.) | Use 5–10% styrene in solvent; repeat coats to build 20–50 µm. Dry between coats (60°C bed). |
 | 2.1.3 | Fully polymerize | Final cure at 60–70°C for 2–4 h. |
 
-### 2.2 Laser Vias (to Pads and Gate)
+### 2.2 Laser Vias (to Pads and Gates)
 
 | Step | Action | Details |
 |------|--------|---------|
-| 2.2.1 | Material test vias | On a dummy sample, find parameters that ablate polystyrene but stop at copper (copper acts as etch stop). |
-| 2.2.2 | Drill vias | Using recorded coordinates, laser vias at source pad, drain pad, and gate pad. Diameter 200–300 µm. |
-| 2.2.3 | Inspect | USB microscope – should see shiny copper at via bottom. |
+| 2.2.1 | Material test vias | On a dummy sample, find parameters that ablate polystyrene but stop at copper. |
+| 2.2.2 | Drill vias | Run via-drilling G-code (all pad and gate coordinates pre-programmed). Diameter 200–300 µm. |
+| 2.2.3 | Inspect | USB microscope – should see shiny copper at via bottoms. |
 | 2.2.4 | Clean vias | Gentle solvent rinse, blow dry. |
 
 ### 2.3 Fill Vias with Copper (Electroless via Ascorbic Acid)
@@ -214,7 +212,7 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 | 2.3.1 | Prepare ascorbic acid electroless copper bath | See Appendix B for full recipe. |
 | 2.3.2 | Pre-wet vias | Apply a drop of IPA into each via to ensure wetting. |
 | 2.3.3 | Apply plating solution | Using a fine pipette, fill each via with electroless solution. |
-| 2.3.4 | Heat | Set Snapmaker heated bed to 45–50°C. |
+| 2.3.4 | Heat | Set heated bed to 45–50°C. |
 | 2.3.5 | Plate | Maintain temperature for 30–60 minutes; replenish solution if needed. |
 | 2.3.6 | Rinse | Gently rinse with water, wick dry. |
 | 2.3.7 | Inspect & test | Multimeter from top of via to underlying pad – should show low resistance. Repeat if necessary. |
@@ -226,13 +224,13 @@ This document outlines a complete, step-by-step process for fabricating a pMOS i
 | 2.4.1 | Prepare donor | Copper film on donor (200–500 nm thick) using electroless or other method. |
 | 2.4.2 | Align donor | Over the area needing top traces (e.g., bond pads, interconnects). Use spacers and vacuum dome. |
 | 2.4.3 | Evacuate | <1 mbar. |
-| 2.4.4 | Laser transfer | Pattern top copper features (including pads over vias). |
+| 2.4.4 | Laser transfer | Run top-layer LIFT G-code (includes pads over vias and interconnects). |
 | 2.4.5 | Vent & remove | |
 | 2.4.6 | Inspect | USB microscope; conductivity test between top pads and bottom pads through vias. |
 
 ### 2.5 (Optional) Further Patterning
 
-If you need to isolate additional traces, use laser ablation at low power to cut unwanted copper. This step is optional if your LIFT pattern already defines all traces.
+If additional isolation is needed, run G-code for laser ablation at low power to cut unwanted copper traces.
 
 ---
 
@@ -241,7 +239,7 @@ If you need to isolate additional traces, use laser ablation at low power to cut
 | Step | Action | Expected Result |
 |------|--------|-----------------|
 | 3.1 | Visual inspection | All layers aligned, vias filled, no visible shorts. |
-| 3.2 | Source–drain resistance | High (FET off) – measure with multimeter. |
+| 3.2 | Source–drain resistance per FET | High (FET off) – measure with multimeter. |
 | 3.3 | Gate control | Apply gate voltage, measure drain current modulation (requires external circuit). |
 | 3.4 | Via continuity | Low resistance between top pads and bottom pads through vias. |
 | 3.5 | Inter‑layer isolation | High resistance between different nets. |
@@ -328,6 +326,6 @@ Prepare the following stock solutions for easy mixing:
 
 ---
 
-This complete process integrates all the techniques we have discussed: copper salt patterning, electroplating, nanoparticle sintering, ascorbic acid electroless copper, LIFT, and polystyrene insulation. The result is a fully functional pMOS FET with multi-layer interconnect capability, all fabricated on a stationary substrate using a Snapmaker 2.0.
+This complete process integrates all the techniques: copper salt patterning, electroplating, nanoparticle sintering, ascorbic acid electroless copper, LIFT, and polystyrene insulation. All laser steps are pre-programmed in G-code, ensuring precise alignment without manual coordinate measurement. The result is a fully functional pMOS integrated circuit with multi-layer interconnect capability, all fabricated on a stationary substrate using a 3D printer with laser head and heated bed.
 
 Good luck with your fabrication!
