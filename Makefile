@@ -1,10 +1,7 @@
-all: process.pdf fixture.pdf
+all: pdf
 
-process.pdf:
-	pandoc README.md -o process.pdf --pdf-engine=xelatex   -V mainfont="DejaVu Sans"
-
-fixture.pdf:
-	pandoc fixture.md -o fixture.pdf --pdf-engine=xelatex   -V mainfont="DejaVu Sans"
+pdf:
+	for i in *.md; do pandoc $$i -o $$(basename $$i .md).pdf --pdf-engine=xelatex   -V mainfont="DejaVu Sans"; done
 
 clean:
-	rm process.pdf fixture.pdf
+	rm *.pdf
